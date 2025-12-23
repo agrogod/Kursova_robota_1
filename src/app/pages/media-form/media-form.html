@@ -1,0 +1,44 @@
+<h2>{{ isEdit ? 'Редагувати медіа' : 'Додати медіа' }}</h2>
+
+<div style="max-width: 520px; display: grid; gap: 10px;">
+  <label>
+    Назва *
+    <input [(ngModel)]="title" name="title" style="width: 100%;" />
+  </label>
+
+  <label>
+    Тип *
+    <select [(ngModel)]="type" name="type" style="width: 100%;">
+      <option value="image">Зображення</option>
+      <option value="audio">Аудіо</option>
+      <option value="video">Відео</option>
+      <option value="document">Документ</option>
+    </select>
+  </label>
+
+  <label>
+    URL / шлях до файлу *
+    <input
+      [(ngModel)]="url"
+      name="url"
+      placeholder="https://... або /assets/..."
+      style="width: 100%;"
+    />
+  </label>
+
+  <label>
+    Теги (через кому)
+    <input [(ngModel)]="tagsText" name="tagsText" style="width: 100%;" />
+  </label>
+
+  <label>
+    Опис
+    <textarea [(ngModel)]="description" name="description" rows="3" style="width: 100%;"></textarea>
+  </label>
+
+ <button (click)="save()">{{ isEdit ? 'Зберегти зміни' : 'Зберегти' }}</button>
+
+  <p style="opacity: 0.8; font-size: 14px; margin: 0;">
+    Для <b>document</b> вставляй посилання на PDF/сторінку або шлях <code>/assets/...</code>
+  </p>
+</div>

@@ -1,0 +1,78 @@
+<h2 class="page-title">Медіаколекція</h2>
+
+
+<p class="empty" *ngIf="media.length === 0">
+  Колекція порожня. Додайте перший елемент.
+</p>
+
+<div class="toolbar">
+  <input
+    class="input"
+    [(ngModel)]="search"
+    placeholder="Пошук за назвою, описом або тегами..."
+  />
+
+  <select class="select" [(ngModel)]="typeFilter">
+    <option value="all">Усі типи</option>
+    <option value="image">Зображення</option>
+    <option value="video">Відео</option>
+    <option value="audio">Аудіо</option>
+    <option value="document">Документ</option>
+  </select>
+
+  <button class="btn" (click)="clearFilters()">Очистити</button>
+
+  <span class="counter">
+    Показано: {{ filteredMedia.length }} / {{ media.length }}
+  </span>
+</div>
+
+<div class="grid">
+  <div class="card" *ngFor="let item of filteredMedia">
+    <div class="preview">
+      <ng-container [ngSwitch]="item.type">
+        <img *ngSwitchCase="'image'" [src]="item.url" alt="" />
+        <video *ngSwitchCase="'video'" [src]="item.url" muted playsinline></video>
+
+        <div *ngSwitchCase="'audio'" style="padding: 10px; width: 100%;">
+          <audio controls [src]="item.url" style="width: 100%;"></audio>
+        </div>
+
+        <div *ngSwitchCase="'document'" style="padding: 12px; opacity: 0.9;">
+          📄 Документ / посилання
+        </div>
+      </ng-container>
+    </div>
+
+    <div class="card-body">
+      <a class="title" [routerLink]="['/media', item.id]">{{ item.title }}</a>
+
+      <div class="meta">
+        <span class="badge">{{ item.type }}</span>
+      </div>
+
+      <div *ngIf="item.description" style="opacity:0.9;">
+        {{ item.description }}
+      </div>
+
+      <div class="tags" *ngIf="item.tags && item.tags.length">
+        <span class="tag" *ngFor="let t of item.tags">#{{ t }}</span>
+      </div>
+
+      <a
+        *ngIf="item.type === 'document'"
+        class="link"
+        [href]="item.url.startsWith('http') ? item.url : ('https://' + item.url)"
+        target="_blank"
+        rel="noopener"
+      >
+        Відкрити документ
+      </a>
+    </div>
+
+    <div class="actions">
+      <button class="btn" (click)="delete(item.id)">Видалити</button>
+      <a class="link" [routerLink]="['/media', item.id]">Деталі →</a>
+    </div>
+  </div>
+</div>

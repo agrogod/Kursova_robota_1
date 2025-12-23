@@ -1,0 +1,42 @@
+<div *ngIf="item; else notFound">
+  <h2>{{ item.title }}</h2>
+
+  <p><b>Тип:</b> {{ item.type }}</p>
+
+  <p *ngIf="item.description"><b>Опис:</b> {{ item.description }}</p>
+
+  <p *ngIf="item.tags && item.tags.length">
+    <b>Теги:</b>
+    <span *ngFor="let t of item.tags; let last = last">
+      #{{ t }}<span *ngIf="!last">, </span>
+    </span>
+  </p>
+
+  <div style="margin: 16px 0;">
+    <ng-container [ngSwitch]="item.type">
+      <img *ngSwitchCase="'image'" [src]="item.url" style="max-width: 100%; border: 1px solid #555;" />
+      <audio *ngSwitchCase="'audio'" controls [src]="item.url"></audio>
+      <video *ngSwitchCase="'video'" controls style="max-width: 100%;" [src]="item.url"></video>
+
+      <a
+        *ngSwitchCase="'document'"
+        [href]="item.url.startsWith('http') ? item.url : ('https://' + item.url)"
+        target="_blank"
+        rel="noopener"
+      >
+        Відкрити документ/посилання
+      </a>
+    </ng-container>
+  </div>
+
+  <div style="display:flex; gap: 10px;">
+    <button (click)="edit()">Редагувати</button>
+    <button (click)="delete()">Видалити</button>
+    <a routerLink="/media">Назад до списку</a>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <p>Елемент не знайдено.</p>
+  <a routerLink="/media">Назад до списку</a>
+</ng-template>

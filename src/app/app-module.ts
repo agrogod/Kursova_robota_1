@@ -1,20 +1,31 @@
-import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule } from '@angular/forms';
 
-import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
+import { AppRoutingModule } from './app-routing-module';
+
+import { Header } from './components/header/header';
+
+import { MediaList } from './pages/media-list/media-list';
+import { MediaForm } from './pages/media-form/media-form';
+import { MediaDetails } from './pages/media-details/media-details';
 
 @NgModule({
   declarations: [
-    App
+    App,
+    Header,
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    FormsModule,
+    AppRoutingModule,
+
+    MediaList,
+    MediaForm,
+    MediaDetails,
   ],
-  providers: [
-    provideBrowserGlobalErrorListeners()
-  ],
-  bootstrap: [App]
+  providers: [],
+  bootstrap: [App],
 })
-export class AppModule { }
+export class AppModule {}
