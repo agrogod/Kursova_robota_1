@@ -38,7 +38,7 @@ export class MediaForm implements OnInit {
       return;
     }
 
-    // edit mode
+    
     this.isEdit = true;
     this.editId = id;
 
@@ -65,7 +65,7 @@ export class MediaForm implements OnInit {
         url: this.url.trim(),
         tags,
         description: this.description.trim() || undefined,
-        createdAt: new Date().toISOString(), // если у тебя есть createdAt и хочешь сохранить старое — скажи, поправим
+        createdAt: new Date().toISOString(), 
       };
 
       this.mediaService.update(updated);

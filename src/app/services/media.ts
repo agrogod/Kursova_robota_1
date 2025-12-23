@@ -20,6 +20,7 @@ export class MediaService {
           title: 'Демо зображення',
           type: 'image',
           url: '/assets/images/images1.jpg',
+          description: 'Демонстраційне зображення',
           tags: ['demo'],
           createdAt: new Date().toISOString(),
         },
@@ -28,6 +29,7 @@ export class MediaService {
           title: 'Демо відео',
           type: 'video',
           url: '/assets/video/video1.mp4',
+          description: 'Демонстраційне відео',
           tags: ['demo'],
           createdAt: new Date().toISOString(),
         },
@@ -35,16 +37,7 @@ export class MediaService {
       this.save();
     }
   }
-
-  private load(): void {
-    const data = localStorage.getItem(STORAGE_KEY);
-    this.items = data ? JSON.parse(data) : [];
-  }
-
-  private save(): void {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(this.items));
-  }
-
+  
   getAll(): MediaItem[] {
     return this.items;
   }
@@ -59,12 +52,23 @@ export class MediaService {
   }
 
   update(updated: MediaItem): void {
-    this.items = this.items.map(i => (i.id === updated.id ? updated : i));
+    this.items = this.items.map(i =>
+      i.id === updated.id ? updated : i
+    );
     this.save();
   }
 
   delete(id: string): void {
     this.items = this.items.filter(i => i.id !== id);
     this.save();
+  }
+
+  private load(): void {
+    const data = localStorage.getItem(STORAGE_KEY);
+    this.items = data ? JSON.parse(data) : [];
+  }
+
+  private save(): void {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(this.items));
   }
 }

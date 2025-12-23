@@ -19,13 +19,14 @@
       <video *ngSwitchCase="'video'" controls style="max-width: 100%;" [src]="item.url"></video>
 
       <a
-        *ngSwitchCase="'document'"
-        [href]="item.url.startsWith('http') ? item.url : ('https://' + item.url)"
+       *ngSwitchCase="'document'"
+        [href]="item.url"
         target="_blank"
         rel="noopener"
       >
         Відкрити документ/посилання
-      </a>
+    </a>
+
     </ng-container>
   </div>
 
